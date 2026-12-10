@@ -9,7 +9,7 @@ npm install
 npm start
 ```
 
-Apri `http://localhost:4200`. Il backend Spring Boot deve essere disponibile su `http://localhost:8080` e consentire le richieste CORS dal frontend. Le API usate sono `GET /api/products`, `GET /api/products/:id`, `POST /api/products/checkout`, `POST /api/auth/login` e `POST /api/auth/register`.
+Apri `http://localhost:4200`. Il backend Spring Boot deve essere disponibile all'URL configurato in `src/environments/environment.ts` (`apiUrl`) e consentire le richieste CORS dal frontend. Le API usate sono `GET /api/products`, `GET /api/products/:id`, `POST /api/products/checkout`, `POST /api/auth/login` e `POST /api/auth/register`.
 
 ## Funzionalità
 
