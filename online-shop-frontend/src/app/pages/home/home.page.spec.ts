@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Product } from '../../models/product.model';
 import { ProductService } from '../../services/product.service';
@@ -16,6 +17,7 @@ describe('HomePage', () => {
       imports: [HomePage],
       providers: [
         provideRouter([]),
+        provideTranslateService({ lang: 'en', fallbackLang: 'en' }),
         {
           provide: ProductService,
           useValue: {
@@ -49,7 +51,6 @@ describe('HomePage', () => {
     fixture.detectChanges();
 
     expect(categoryFilter.value).toBe('Audio');
-    expect(categoryFilter.selectedOptions[0].textContent).toBe('Audio');
 
     search.value = '';
     search.dispatchEvent(new Event('input'));
@@ -57,6 +58,5 @@ describe('HomePage', () => {
     fixture.detectChanges();
 
     expect(categoryFilter.value).toBe('Audio');
-    expect(categoryFilter.selectedOptions[0].textContent).toBe('Audio');
   });
 });

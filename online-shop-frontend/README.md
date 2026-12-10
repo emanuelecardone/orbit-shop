@@ -14,6 +14,7 @@ Apri `http://localhost:4200`. Il backend Spring Boot deve essere disponibile all
 ## Funzionalità
 
 - Catalogo con ricerca API, filtro per categoria e pagine prodotto accessibili senza login.
+- Interfaccia localizzata con ngx-translate: inglese predefinito e italiano se il browser usa un locale `it`; i selettori lingua e tema (dark predefinito / light) sono disponibili in basso a sinistra e salvati in `localStorage`. Le traduzioni sono in `public/i18n`.
 - Immagini SVG locali di fallback per Audio, Periferiche, Wearable e Accessori quando `imageUrl` è vuoto o non raggiungibile.
 - Login/registrazione tramite API; il login è richiesto solo per aggiungere articoli al carrello. Account demo: `demo@shop.it` / `123456`.
 - Vendita di nuovi articoli tramite la pagina protetta `/sell`, con anteprima e immagini fallback per categoria.

@@ -5,7 +5,7 @@ import { environment } from '../../environments/environment';
 import { Product } from '../models/product.model';
 
 const API_URL = `${environment.apiUrl}/products`;
-const CATALOG_ERROR = 'Impossibile caricare il catalogo. Verifica che il backend sia raggiungibile.';
+const CATALOG_ERROR = 'HOME.CATALOG_ERROR';
 
 export interface CheckoutItem {
   productId: number;

@@ -13,12 +13,12 @@ export class CartService {
 
   add(product: Product): void {
     if (product.stock < 1) {
-      this.toast.show('Questo prodotto è al momento esaurito.', 'error');
+      this.toast.show('CART_TOAST.OUT_OF_STOCK', 'error');
       return;
     }
     const existing = this.items().find(item => item.product.id === product.id);
     if (existing && existing.quantity >= product.stock) {
-      this.toast.show(`Hai raggiunto la disponibilità massima di ${product.name}.`, 'info');
+      this.toast.show('CART_TOAST.MAX_STOCK', 'info', { name: product.name });
       return;
     }
     this.items.update(items => {
@@ -30,7 +30,7 @@ export class CartService {
       return [...items, { product, quantity: 1 }];
     });
     this.persist();
-    this.toast.show(`${product.name} aggiunto al carrello.`, 'success');
+    this.toast.show('CART_TOAST.ADDED', 'success', { name: product.name });
   }
 
   increase(id: number): void {
@@ -51,21 +51,21 @@ export class CartService {
       ? { ...entry, quantity: entry.quantity - 1 }
       : entry));
     this.persist();
-    this.toast.show(`Quantità di ${item.product.name} ridotta.`, 'info');
+    this.toast.show('CART_TOAST.REDUCED', 'info', { name: item.product.name });
   }
 
   remove(id: number): void {
     const name = this.items().find(item => item.product.id === id)?.product.name;
     this.items.update(items => items.filter(item => item.product.id !== id));
     this.persist();
-    if (name) this.toast.show(`${name} rimosso dal carrello.`, 'info');
+    if (name) this.toast.show('CART_TOAST.REMOVED', 'info', { name });
   }
 
   clear(showToast = true): void {
     const hadItems = this.items().length > 0;
     this.items.set([]);
     this.persist();
-    if (showToast && hadItems) this.toast.show('Carrello svuotato.', 'info');
+    if (showToast && hadItems) this.toast.show('CART_TOAST.CLEARED', 'info');
   }
 
   private persist(): void {

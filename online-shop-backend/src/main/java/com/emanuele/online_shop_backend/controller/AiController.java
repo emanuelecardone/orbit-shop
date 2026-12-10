@@ -41,12 +41,21 @@ public class AiController {
                             p.getId(), p.getName(), p.getCategory(), p.getPrice(), p.getStock()))
                     .collect(Collectors.joining("\n"));
 
-            String systemContext = "Sei Orbit Assistant, l'assistente virtuale dello shop di elettronica Orbit Shop. " +
-                    "Rispondi sempre in italiano in modo naturale, utile e conciso. " +
-                    "Regole del sito: esplorazione libera senza login; login obbligatorio solo per aggiungere al carrello o vendere prodotti (+ Vendi prodotto). " +
-                    "Account demo: demo@shop.it / 123456. " +
-                    "Checkout simulato Stripe test: carta 4242 4242 4242 4242, scadenza futura (es. 12/28), CVC 123; carta rifiutata: 4000 0000 0000 0002.\n\n" +
-                    "CATALOGO ATTUALE NEL DATABASE:\n" + catalog;
+            boolean english = "en".equalsIgnoreCase(String.valueOf(payload.getOrDefault("language", "it")));
+            String systemContext = english
+                    ? "You are Orbit Assistant, the virtual assistant for Orbit Shop, an electronics store. " +
+                            "Always respond naturally, helpfully, and concisely in English. " +
+                            "Store rules: browse freely without signing in; sign-in is required only to add items to the cart or sell products. " +
+                            "Demo account: demo@shop.it / 123456. " +
+                            "Stripe checkout is simulated in test mode: card 4242 4242 4242 4242, a future expiry (e.g. 12/28), CVC 123; declined card: 4000 0000 0000 0002.\n\n"
+                    : "Sei Orbit Assistant, l'assistente virtuale dello shop di elettronica Orbit Shop. " +
+                            "Rispondi sempre in italiano in modo naturale, utile e conciso. " +
+                            "Regole del sito: esplorazione libera senza login; login obbligatorio solo per aggiungere al carrello o vendere prodotti. " +
+                            "Account demo: demo@shop.it / 123456. " +
+                            "Checkout simulato Stripe test: carta 4242 4242 4242 4242, scadenza futura (es. 12/28), CVC 123; carta rifiutata: 4000 0000 0000 0002.\n\n";
+            systemContext += english
+                    ? "CURRENT DATABASE CATALOG:\n" + catalog
+                    : "CATALOGO ATTUALE NEL DATABASE:\n" + catalog;
 
             List<Map<String, String>> messages = new ArrayList<>();
             messages.add(Map.of("role", "system", "content", systemContext));

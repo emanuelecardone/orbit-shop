@@ -22,7 +22,7 @@ describe('AuthService', () => {
 
   afterEach(() => http.verify());
 
-  it('shows the server message for failed login and registration requests', () => {
+  it('localizes known authentication errors into translation keys', () => {
     service.login('user@example.com', 'wrong-password').subscribe({ error: () => undefined });
     http.expectOne(`${environment.apiUrl}/auth/login`).flush(
       { message: 'Password errata' },
@@ -36,8 +36,8 @@ describe('AuthService', () => {
     );
 
     expect(toast.messages().map(message => message.message)).toEqual([
-      'Password errata',
-      'Email già registrata',
+      'AUTH.INVALID_CREDENTIALS',
+      'AUTH.EMAIL_REGISTERED',
     ]);
   });
 
@@ -45,7 +45,7 @@ describe('AuthService', () => {
     service.login('user@example.com', 'password').subscribe({ error: () => undefined });
     http.expectOne(`${environment.apiUrl}/auth/login`).error(new ProgressEvent('error'));
 
-    expect(toast.messages()[0]?.message).toBe('Verifica che il backend sia attivo');
-    expect(service.getErrorMessage(new HttpErrorResponse({ status: 401, error: {} }))).toBe('Accesso non riuscito.');
+    expect(toast.messages()[0]?.message).toBe('AUTH.BACKEND_UNAVAILABLE');
+    expect(service.getErrorMessage(new HttpErrorResponse({ status: 401, error: {} }))).toBe('AUTH.LOGIN_FAILED');
   });
 });

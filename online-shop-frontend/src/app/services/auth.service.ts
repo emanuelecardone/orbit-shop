@@ -6,6 +6,11 @@ import { User } from '../models/product.model';
 import { ToastService } from './toast.service';
 
 const USER_STORAGE_KEY = 'orbit-shop-user';
+const AUTH_ERROR_KEYS: Record<string, string> = {
+  'Utente non trovato con questa email': 'AUTH.INVALID_CREDENTIALS',
+  'Password errata': 'AUTH.INVALID_CREDENTIALS',
+  'Email già registrata': 'AUTH.EMAIL_REGISTERED',
+};
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -28,11 +33,13 @@ export class AuthService {
     return this.handleAuthErrors(request);
   }
 
-  getErrorMessage(error: unknown, fallback = 'Accesso non riuscito.'): string {
+  getErrorMessage(error: unknown, fallback = 'AUTH.LOGIN_FAILED'): string {
     if (error instanceof HttpErrorResponse) {
-      if (error.status === 0) return 'Verifica che il backend sia attivo';
+      if (error.status === 0) return 'AUTH.BACKEND_UNAVAILABLE';
       const message: unknown = error.error?.message;
-      if (typeof message === 'string' && message.trim()) return message;
+      if (typeof message === 'string' && message.trim()) {
+        return AUTH_ERROR_KEYS[message] ?? 'AUTH.SERVER_ERROR';
+      }
     }
     return fallback;
   }
@@ -40,13 +47,13 @@ export class AuthService {
   logout(): void {
     this.currentUser.set(null);
     localStorage.removeItem(USER_STORAGE_KEY);
-    this.toast.show('Hai effettuato il logout.', 'info');
+    this.toast.show('AUTH.LOGGED_OUT', 'info');
   }
 
   private setUser(user: User): void {
     this.currentUser.set(user);
     localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
-    this.toast.show(`Benvenuto${user.name ? `, ${user.name}` : ''}!`, 'success');
+    this.toast.show(user.name ? 'AUTH.WELCOME' : 'AUTH.WELCOME_ANONYMOUS', 'success', { name: user.name });
   }
 
   private handleAuthErrors<T>(request: Observable<T>): Observable<T> {

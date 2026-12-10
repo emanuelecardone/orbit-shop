@@ -1,8 +1,11 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { HttpInterceptorFn, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { retry } from 'rxjs';
 import { routes } from './app.routes';
+import { AppPreferencesService } from './services/app-preferences.service';
 
 export const retryGetInterceptor: HttpInterceptorFn = (req, next) => {
   const response = next(req);
@@ -16,5 +19,10 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideHttpClient(withInterceptors([retryGetInterceptor])),
+    provideTranslateService({
+      loader: provideTranslateHttpLoader({ prefix: '/i18n/', suffix: '.json' }),
+      fallbackLang: 'en',
+    }),
+    provideAppInitializer(() => inject(AppPreferencesService).initialize()),
   ]
 };

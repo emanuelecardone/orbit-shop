@@ -6,6 +6,7 @@ export interface ToastMessage {
   id: number;
   message: string;
   kind: ToastKind;
+  params?: Record<string, string | number>;
   leaving?: boolean;
 }
 
@@ -15,9 +16,9 @@ export class ToastService {
   private sequence = 0;
   private readonly timers = new Map<number, ReturnType<typeof setTimeout>>();
 
-  show(message: string, kind: ToastKind = 'info'): void {
+  show(message: string, kind: ToastKind = 'info', params?: Record<string, string | number>): void {
     const id = ++this.sequence;
-    this.messages.update(messages => [...messages, { id, message, kind }]);
+    this.messages.update(messages => [...messages, { id, message, kind, params }]);
     this.timers.set(id, setTimeout(() => this.dismiss(id), 3500));
   }
 
