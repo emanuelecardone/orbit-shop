@@ -43,11 +43,8 @@ import { ProductService } from '../../services/product.service';
           <select id="category-filter" [value]="selectedCategory()" (change)="updateCategory($event)"
             class="rounded-xl border border-white/10 bg-slate-900/70 px-4 py-3 text-sm text-slate-200 outline-none focus:border-cyan-300/50">
             <option value="">Tutte le categorie</option>
-            @for (category of productsService.categories(); track category) {
+            @for (category of availableCategories(); track category) {
               <option [value]="category">{{ category }}</option>
-            }
-            @if (selectedCategory() && !productsService.categories().includes(selectedCategory())) {
-              <option [value]="selectedCategory()" selected>{{ selectedCategory() }}</option>
             }
           </select>
         </div>
@@ -79,6 +76,13 @@ export class HomePage {
   readonly productsService = inject(ProductService);
   readonly search = signal('');
   readonly selectedCategory = signal('');
+  readonly availableCategories = computed(() => {
+    const categories = this.productsService.categories();
+    const selectedCategory = this.selectedCategory();
+    return selectedCategory && !categories.includes(selectedCategory)
+      ? [...categories, selectedCategory].sort()
+      : categories;
+  });
   readonly visibleProducts = computed(() => {
     const category = this.selectedCategory();
     return this.productsService.products().filter(product => !category || product.category === category);

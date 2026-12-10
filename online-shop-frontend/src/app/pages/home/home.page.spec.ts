@@ -34,7 +34,7 @@ describe('HomePage', () => {
 
   afterEach(() => fixture.destroy());
 
-  it('keeps the selected category visible when a search has no category results', () => {
+  it('keeps the selected category when search results change or are cleared', () => {
     const element = fixture.nativeElement as HTMLElement;
     const categoryFilter = element.querySelector<HTMLSelectElement>('#category-filter')!;
     const search = element.querySelector<HTMLInputElement>('#product-search')!;
@@ -46,6 +46,14 @@ describe('HomePage', () => {
     search.value = 'prodotto inesistente';
     search.dispatchEvent(new Event('input'));
     categories.set([]);
+    fixture.detectChanges();
+
+    expect(categoryFilter.value).toBe('Audio');
+    expect(categoryFilter.selectedOptions[0].textContent).toBe('Audio');
+
+    search.value = '';
+    search.dispatchEvent(new Event('input'));
+    categories.set(['Audio', 'Fotografia']);
     fixture.detectChanges();
 
     expect(categoryFilter.value).toBe('Audio');
