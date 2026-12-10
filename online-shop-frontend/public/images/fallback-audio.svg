@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Cuffie audio">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101b35"/><stop offset="1" stop-color="#30204b"/></linearGradient>
+    <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#9bf2ff"/><stop offset=".5" stop-color="#42b9d1"/><stop offset="1" stop-color="#6955be"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#47d9ec" stop-opacity=".35"/><stop offset="1" stop-color="#47d9ec" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#bg)"/><circle cx="320" cy="240" r="205" fill="url(#glow)"/>
+  <circle cx="112" cy="93" r="2" fill="#d9f9ff"/><circle cx="520" cy="114" r="2" fill="#d9f9ff"/><circle cx="520" cy="376" r="2" fill="#d9f9ff"/>
+  <ellipse cx="320" cy="383" rx="148" ry="18" fill="#090d1b" opacity=".55"/>
+  <path d="M197 273v-54a123 123 0 0 1 246 0v54" fill="none" stroke="#14233d" stroke-width="42" stroke-linecap="round"/>
+  <path d="M197 257v-38a123 123 0 0 1 246 0v38" fill="none" stroke="url(#metal)" stroke-width="25" stroke-linecap="round"/>
+  <rect x="166" y="240" width="74" height="132" rx="27" fill="#17263d" stroke="url(#metal)" stroke-width="6"/>
+  <rect x="400" y="240" width="74" height="132" rx="27" fill="#17263d" stroke="url(#metal)" stroke-width="6"/>
+  <rect x="181" y="257" width="44" height="98" rx="20" fill="#273c58"/><rect x="415" y="257" width="44" height="98" rx="20" fill="#273c58"/>
+  <path d="M196 270v72m248-72v72" stroke="#a9f3ff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+</svg>

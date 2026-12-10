@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Tastiera e mouse">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#11172e"/><stop offset="1" stop-color="#28234e"/></linearGradient>
+    <linearGradient id="edge" x2="1"><stop stop-color="#4de5ed"/><stop offset=".55" stop-color="#8875ff"/><stop offset="1" stop-color="#f28be8"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#786cff" stop-opacity=".3"/><stop offset="1" stop-color="#786cff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#bg)"/><circle cx="320" cy="225" r="230" fill="url(#glow)"/>
+  <circle cx="102" cy="93" r="2" fill="#d9f9ff"/><circle cx="531" cy="111" r="2" fill="#d9f9ff"/><circle cx="527" cy="380" r="2" fill="#d9f9ff"/>
+  <ellipse cx="318" cy="366" rx="218" ry="20" fill="#090d1b" opacity=".55"/>
+  <g transform="translate(85 151) skewY(-5)">
+    <rect width="340" height="178" rx="20" fill="#131b32" stroke="url(#edge)" stroke-width="5"/>
+    <g fill="#283751" stroke="#91e9f4" stroke-opacity=".52" stroke-width="2">
+      <rect x="19" y="20" width="36" height="30" rx="6"/><rect x="65" y="20" width="36" height="30" rx="6"/><rect x="111" y="20" width="36" height="30" rx="6"/><rect x="157" y="20" width="36" height="30" rx="6"/><rect x="203" y="20" width="36" height="30" rx="6"/><rect x="249" y="20" width="36" height="30" rx="6"/><rect x="295" y="20" width="27" height="30" rx="6"/>
+      <rect x="19" y="61" width="43" height="30" rx="6"/><rect x="72" y="61" width="36" height="30" rx="6"/><rect x="118" y="61" width="36" height="30" rx="6"/><rect x="164" y="61" width="36" height="30" rx="6"/><rect x="210" y="61" width="36" height="30" rx="6"/><rect x="256" y="61" width="66" height="30" rx="6"/>
+      <rect x="19" y="102" width="50" height="30" rx="6"/><rect x="79" y="102" width="36" height="30" rx="6"/><rect x="125" y="102" width="36" height="30" rx="6"/><rect x="171" y="102" width="82" height="30" rx="6"/><rect x="263" y="102" width="59" height="30" rx="6"/>
+    </g>
+    <rect x="93" y="146" width="158" height="14" rx="7" fill="#47dce9" opacity=".6"/>
+  </g>
+  <path d="M474 190c-37 0-58 33-58 80v35c0 41 22 63 58 63s58-22 58-63v-35c0-47-21-80-58-80Z" fill="#17233b" stroke="url(#edge)" stroke-width="5"/>
+  <path d="M474 194v71m-8-51h16" stroke="#b2efff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+</svg>

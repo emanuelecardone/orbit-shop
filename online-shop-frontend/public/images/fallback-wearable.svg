@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Smartwatch">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101c32"/><stop offset="1" stop-color="#252046"/></linearGradient>
+    <linearGradient id="strap" x2="1"><stop stop-color="#344b68"/><stop offset=".5" stop-color="#1b2b45"/><stop offset="1" stop-color="#506180"/></linearGradient>
+    <linearGradient id="rim" x2="1" y2="1"><stop stop-color="#b9f4ff"/><stop offset=".45" stop-color="#62bdd5"/><stop offset="1" stop-color="#7766cf"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#47d9ec" stop-opacity=".35"/><stop offset="1" stop-color="#47d9ec" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#bg)"/><circle cx="320" cy="238" r="220" fill="url(#glow)"/>
+  <circle cx="111" cy="91" r="2" fill="#d9f9ff"/><circle cx="517" cy="105" r="2" fill="#d9f9ff"/><circle cx="520" cy="377" r="2" fill="#d9f9ff"/>
+  <ellipse cx="320" cy="388" rx="125" ry="17" fill="#090d1b" opacity=".5"/>
+  <path d="M260 64q0-24 24-24h72q24 0 24 24l-10 117H270L260 64Zm0 352q0 24 24 24h72q24 0 24-24l-10-117H270l-10 117Z" fill="url(#strap)" stroke="#6d83a5" stroke-width="4"/>
+  <g fill="#b9d4ea" opacity=".6"><circle cx="320" cy="74" r="4"/><circle cx="320" cy="99" r="4"/><circle cx="320" cy="124" r="4"/><circle cx="320" cy="356" r="4"/><circle cx="320" cy="381" r="4"/><circle cx="320" cy="406" r="4"/></g>
+  <rect x="208" y="144" width="224" height="192" rx="48" fill="#101a2b" stroke="url(#rim)" stroke-width="9"/>
+  <rect x="224" y="160" width="192" height="160" rx="35" fill="#091321"/>
+  <circle cx="320" cy="240" r="57" fill="#111f32" stroke="#40d5e7" stroke-width="4"/>
+  <path d="M320 199v43l31 20" fill="none" stroke="#c3f5ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="320" cy="242" r="6" fill="#e2fbff"/>
+  <path d="M250 291h38m76 0h-30" stroke="#8b78ff" stroke-width="5" stroke-linecap="round"/>
+  <rect x="427" y="215" width="14" height="47" rx="7" fill="#7890ad"/>
+</svg>

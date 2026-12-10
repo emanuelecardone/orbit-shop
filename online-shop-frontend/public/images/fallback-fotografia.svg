@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Fotocamera digitale">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101a31"/><stop offset="1" stop-color="#302047"/></linearGradient>
+    <linearGradient id="body" x2="1" y2="1"><stop stop-color="#40566f"/><stop offset=".55" stop-color="#1b2b42"/><stop offset="1" stop-color="#3a4261"/></linearGradient>
+    <linearGradient id="edge" x2="1"><stop stop-color="#70e7ee"/><stop offset="1" stop-color="#a98aff"/></linearGradient>
+    <radialGradient id="lens"><stop stop-color="#75f0f3" stop-opacity=".85"/><stop offset=".25" stop-color="#397a98"/><stop offset=".55" stop-color="#171f39"/><stop offset="1" stop-color="#080f1c"/></radialGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#bg)"/>
+  <circle cx="105" cy="90" r="2" fill="#d9f9ff"/><circle cx="525" cy="110" r="2" fill="#d9f9ff"/><circle cx="520" cy="374" r="2" fill="#d9f9ff"/>
+  <ellipse cx="320" cy="372" rx="190" ry="19" fill="#090d1b" opacity=".55"/>
+  <path d="M183 159h62l25-34h104l27 34h55q28 0 28 28v139q0 26-28 26H183q-28 0-28-26V187q0-28 28-28Z" fill="url(#body)" stroke="url(#edge)" stroke-width="6"/>
+  <rect x="199" y="139" width="54" height="21" rx="6" fill="#2a3d56" stroke="#7995b2" stroke-width="3"/>
+  <rect x="414" y="173" width="39" height="21" rx="6" fill="#19263c"/>
+  <circle cx="324" cy="249" r="82" fill="#111a2b" stroke="#8bdfea" stroke-width="6"/>
+  <circle cx="324" cy="249" r="65" fill="url(#lens)" stroke="#8794ba" stroke-width="5"/>
+  <circle cx="324" cy="249" r="37" fill="none" stroke="#8ceefa" stroke-opacity=".6" stroke-width="3"/>
+  <circle cx="421" cy="208" r="8" fill="#84edf2"/>
+  <path d="M281 322h86" stroke="#88a4c0" stroke-width="4" stroke-linecap="round"/>
+</svg>

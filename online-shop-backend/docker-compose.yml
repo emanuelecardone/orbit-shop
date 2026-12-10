@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres-online-shop
+    environment:
+      POSTGRES_DB: online_shop_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - online_shop_pgdata:/var/lib/postgresql/data
+
+volumes:
+  online_shop_pgdata:
