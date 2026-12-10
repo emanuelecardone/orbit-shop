@@ -72,6 +72,6 @@ describe('HomePage', () => {
 
     expect(click.defaultPrevented).toBe(true);
     expect(scrollIntoView).toHaveBeenCalledWith({ block: 'start' });
-    expect(catalog.classList.contains('scroll-mt-20')).toBe(true);
+    expect(catalog.classList.contains('scroll-mt-[4.5625rem]')).toBe(true);
   });
 });
