@@ -19,6 +19,15 @@ describe('AiAssistantComponent', () => {
 
   afterEach(() => http.verify());
 
+  it('labels the chat launcher as the AI assistant', () => {
+    const fixture = TestBed.createComponent(AiAssistantComponent);
+    fixture.detectChanges();
+    const button = fixture.nativeElement.querySelector('button[aria-label="Apri assistente AI"]') as HTMLButtonElement;
+
+    expect(button.textContent).toContain('Assistente AI');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+  });
+
   it('sends message history to the backend and displays response.reply', async () => {
     const fixture = TestBed.createComponent(AiAssistantComponent);
     const component = fixture.componentInstance;

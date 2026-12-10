@@ -22,7 +22,7 @@ interface ChatResponse {
   template: `
     <div class="fixed bottom-6 right-6 z-50">
       @if (isOpen()) {
-        <section class="mb-4 flex h-[min(34rem,calc(100vh-8rem))] w-[min(23rem,calc(100vw-3rem))] flex-col overflow-hidden rounded-3xl border border-cyan-200/20 bg-slate-950/95 shadow-2xl shadow-cyan-950/40 backdrop-blur-xl" aria-label="Assistente Orbit">
+        <section id="orbit-assistant-chat" class="mb-4 flex h-[min(34rem,calc(100vh-8rem))] w-[min(23rem,calc(100vw-3rem))] flex-col overflow-hidden rounded-3xl border border-cyan-200/20 bg-slate-950/95 shadow-2xl shadow-cyan-950/40 backdrop-blur-xl" aria-label="Assistente Orbit">
           <header class="flex items-center justify-between border-b border-white/10 bg-slate-900/80 px-4 py-3.5">
             <div class="flex items-center gap-3">
               <span class="grid size-9 place-items-center rounded-xl border border-cyan-200/25 bg-cyan-300/10 text-cyan-100">✦</span>
@@ -74,7 +74,15 @@ interface ChatResponse {
           </form>
         </section>
       }
-      <button type="button" (click)="isOpen.update(open => !open)" class="ml-auto grid size-14 place-items-center rounded-full border border-cyan-200/40 bg-gradient-to-br from-cyan-300/20 via-violet-400/20 to-fuchsia-300/20 text-2xl text-cyan-100 shadow-lg shadow-cyan-950/40 backdrop-blur transition hover:-translate-y-1 hover:shadow-cyan-500/20" [attr.aria-label]="isOpen() ? 'Chiudi assistente AI' : 'Apri assistente AI'" [attr.aria-expanded]="isOpen()">✦</button>
+      <button type="button" (click)="isOpen.update(open => !open)"
+        class="ml-auto flex h-14 items-center gap-3 rounded-full border border-cyan-200/40 bg-gradient-to-r from-slate-950 via-cyan-950 to-violet-950 px-4 text-cyan-50 shadow-lg shadow-cyan-950/40 backdrop-blur transition hover:-translate-y-1 hover:shadow-cyan-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200"
+        [attr.aria-label]="isOpen() ? 'Chiudi assistente AI' : 'Apri assistente AI'" [attr.aria-expanded]="isOpen()" [attr.aria-controls]="isOpen() ? 'orbit-assistant-chat' : null">
+        <span class="text-xl text-cyan-100" aria-hidden="true">✦</span>
+        <span class="text-sm font-semibold tracking-wide">{{ isOpen() ? 'Chiudi chat' : 'Assistente AI' }}</span>
+        @if (!isOpen()) {
+          <span class="size-2 rounded-full bg-cyan-300 shadow-[0_0_10px_2px_rgba(103,232,249,.6)] motion-safe:animate-pulse motion-reduce:animate-none" aria-hidden="true"></span>
+        }
+      </button>
     </div>
   `,
   imports: [DecimalPipe, RouterLink],
