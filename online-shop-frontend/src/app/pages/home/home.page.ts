@@ -46,6 +46,9 @@ import { ProductService } from '../../services/product.service';
             @for (category of productsService.categories(); track category) {
               <option [value]="category">{{ category }}</option>
             }
+            @if (selectedCategory() && !productsService.categories().includes(selectedCategory())) {
+              <option [value]="selectedCategory()" selected>{{ selectedCategory() }}</option>
+            }
           </select>
         </div>
       </div>
