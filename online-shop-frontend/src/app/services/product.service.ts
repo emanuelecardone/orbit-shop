@@ -1,10 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { catchError, finalize, Observable, Subscription, tap, throwError } from 'rxjs';
+import { environment } from '../../environments/environment';
 import { Product } from '../models/product.model';
 
-const API_URL = 'http://localhost:8080/api/products';
-const CATALOG_ERROR = 'Impossibile caricare il catalogo. Verifica che il backend sia attivo su localhost:8080.';
+const API_URL = `${environment.apiUrl}/products`;
+const CATALOG_ERROR = 'Impossibile caricare il catalogo. Verifica che il backend sia raggiungibile.';
 
 export interface CheckoutItem {
   productId: number;

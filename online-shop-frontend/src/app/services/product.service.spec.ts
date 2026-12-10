@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { environment } from '../../environments/environment';
 import { Product } from '../models/product.model';
 import { ProductService } from './product.service';
 
@@ -31,7 +32,7 @@ describe('ProductService', () => {
     let response: Product | undefined;
 
     service.createProduct(newProduct).subscribe(product => response = product);
-    const request = http.expectOne('http://localhost:8080/api/products');
+    const request = http.expectOne(`${environment.apiUrl}/products`);
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual(newProduct);
     request.flush({ ...newProduct, id: 21 });
@@ -44,7 +45,7 @@ describe('ProductService', () => {
     const checkoutItems = [{ productId: 7, quantity: 2 }];
 
     service.checkout(checkoutItems).subscribe();
-    const request = http.expectOne('http://localhost:8080/api/products/checkout');
+    const request = http.expectOne(`${environment.apiUrl}/products/checkout`);
 
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual([{ productId: 7, quantity: 2 }]);
@@ -63,7 +64,7 @@ describe('ProductService', () => {
     }];
 
     service.refreshProducts().subscribe();
-    const request = http.expectOne('http://localhost:8080/api/products');
+    const request = http.expectOne(`${environment.apiUrl}/products`);
     expect(request.request.method).toBe('GET');
     request.flush(products);
 

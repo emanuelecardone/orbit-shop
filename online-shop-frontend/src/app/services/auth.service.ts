@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 import { User } from '../models/product.model';
 import { ToastService } from './toast.service';
 
@@ -14,13 +15,13 @@ export class AuthService {
   readonly isLoggedIn = computed(() => this.currentUser() !== null);
 
   login(email: string, password: string): Observable<User> {
-    return this.http.post<User>('http://localhost:8080/api/auth/login', { email, password }).pipe(
+    return this.http.post<User>(`${environment.apiUrl}/auth/login`, { email, password }).pipe(
       tap(user => this.setUser(user)),
     );
   }
 
   register(name: string, email: string, password: string): Observable<User> {
-    return this.http.post<User>('http://localhost:8080/api/auth/register', { name, email, password }).pipe(
+    return this.http.post<User>(`${environment.apiUrl}/auth/register`, { name, email, password }).pipe(
       tap(user => this.setUser(user)),
     );
   }

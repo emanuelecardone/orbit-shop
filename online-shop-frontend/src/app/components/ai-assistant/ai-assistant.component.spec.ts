@@ -3,6 +3,7 @@ import { provideHttpClientTesting, HttpTestingController } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { environment } from '../../../environments/environment';
 import { AiAssistantComponent } from './ai-assistant.component';
 
 describe('AiAssistantComponent', () => {
@@ -23,7 +24,7 @@ describe('AiAssistantComponent', () => {
     const component = fixture.componentInstance;
 
     component.send('Ciao, cosa vendete?');
-    const request = http.expectOne('http://localhost:8080/api/ai/chat');
+    const request = http.expectOne(`${environment.apiUrl}/ai/chat`);
 
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual({
@@ -43,7 +44,7 @@ describe('AiAssistantComponent', () => {
     const component = fixture.componentInstance;
 
     component.send('Come funziona il sito?');
-    http.expectOne('http://localhost:8080/api/ai/chat').error(new ProgressEvent('error'));
+    http.expectOne(`${environment.apiUrl}/ai/chat`).error(new ProgressEvent('error'));
     await fixture.whenStable();
 
     expect(component.messages()[1]?.text).toContain('assistente locale');
@@ -60,7 +61,7 @@ describe('AiAssistantComponent', () => {
     const chat = fixture.nativeElement.querySelector('.overflow-y-auto') as HTMLDivElement;
     Object.defineProperty(chat, 'scrollHeight', { configurable: true, value: 720 });
     component.send('Ciao');
-    const request = http.expectOne('http://localhost:8080/api/ai/chat');
+    const request = http.expectOne(`${environment.apiUrl}/ai/chat`);
     request.flush({ reply: 'Ciao! Come posso aiutarti?' });
     await fixture.whenStable();
     fixture.detectChanges();

@@ -3,6 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { afterNextRender, Component, effect, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { Product } from '../../models/product.model';
 import { ProductService } from '../../services/product.service';
 
@@ -129,7 +130,7 @@ export class AiAssistantComponent {
         content: message.text,
       }));
       const response = await firstValueFrom(this.http.post<ChatResponse>(
-        'http://localhost:8080/api/ai/chat',
+        `${environment.apiUrl}/ai/chat`,
         { messages: history },
       ));
       const answer = response.reply?.trim();
