@@ -172,6 +172,7 @@
     "WELCOME": "Welcome, {{name}}!",
     "WELCOME_ANONYMOUS": "Welcome!",
     "LOGIN_TO_ADD": "Log in to add products to your cart.",
+    "LOGIN_TO_SELL": "Log in to sell a product.",
     "INVALID_CREDENTIALS": "Email or password is incorrect.",
     "EMAIL_REGISTERED": "This email address is already registered.",
     "SERVER_ERROR": "The request could not be completed. Please try again."

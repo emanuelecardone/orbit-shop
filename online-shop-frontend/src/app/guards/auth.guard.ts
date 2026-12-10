@@ -7,6 +7,6 @@ export const authGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   if (auth.currentUser()) return true;
 
-  inject(ToastService).show('Effettua il login per vendere un prodotto', 'info');
+  inject(ToastService).show('AUTH.LOGIN_TO_SELL', 'info');
   return inject(Router).createUrlTree(['/login'], { queryParams: { returnUrl: '/sell' } });
 };
