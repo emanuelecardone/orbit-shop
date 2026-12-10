@@ -25,4 +25,26 @@ describe('App', () => {
     expect(compiled.querySelector('app-navbar')).toBeTruthy();
     expect(compiled.querySelector('router-outlet')).toBeTruthy();
   });
+
+  it('should toggle the compact navigation menu', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const menuButton = compiled.querySelector<HTMLButtonElement>('[aria-label="Menu di navigazione"]');
+
+    expect(menuButton).toBeTruthy();
+    expect(compiled.querySelector('#mobile-navigation')).toBeNull();
+
+    menuButton?.click();
+    fixture.detectChanges();
+
+    expect(compiled.querySelector('#mobile-navigation')).toBeTruthy();
+    expect(menuButton?.getAttribute('aria-expanded')).toBe('true');
+
+    menuButton?.click();
+    fixture.detectChanges();
+
+    expect(compiled.querySelector('#mobile-navigation')).toBeNull();
+    expect(menuButton?.getAttribute('aria-expanded')).toBe('false');
+  });
 });
