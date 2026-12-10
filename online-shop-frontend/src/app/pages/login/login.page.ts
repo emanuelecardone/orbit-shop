@@ -8,44 +8,112 @@ import { ProductService } from '../../services/product.service';
   selector: 'app-login-page',
   template: `
     <main class="grid min-h-[85vh] place-items-center px-5 pb-16 pt-28 sm:px-8">
-      <section class="fade-up w-full max-w-md rounded-3xl border border-white/10 bg-slate-900/75 p-6 shadow-2xl shadow-violet-950/20 backdrop-blur-xl sm:p-8">
+      <section
+        class="fade-up w-full max-w-md rounded-3xl border border-white/10 bg-slate-900/75 p-6 shadow-2xl shadow-violet-950/20 backdrop-blur-xl sm:p-8"
+      >
         <div class="text-center">
-          <span class="mx-auto grid size-12 place-items-center rounded-2xl border border-cyan-300/25 bg-cyan-300/10 text-2xl text-cyan-200">✦</span>
-          <h1 class="mt-5 text-2xl font-semibold text-white">{{ isRegistering() ? 'Crea il tuo account' : 'Bentornato a bordo' }}</h1>
+          <span
+            class="mx-auto grid size-12 place-items-center rounded-2xl border border-cyan-300/25 bg-cyan-300/10 text-2xl text-cyan-200"
+            >✦</span
+          >
+          <h1 class="mt-5 text-2xl font-semibold text-white">
+            {{ isRegistering() ? 'Crea il tuo account' : 'Bentornato a bordo' }}
+          </h1>
           <p class="mt-2 text-sm text-slate-400">Accedi per continuare la tua esperienza Orbit.</p>
         </div>
-        <div class="mt-7 grid grid-cols-2 rounded-xl border border-white/10 bg-slate-950/60 p-1" role="tablist" aria-label="Tipo di accesso">
-          <button type="button" role="tab" [attr.aria-selected]="!isRegistering()" (click)="isRegistering.set(false)"
-            class="rounded-lg px-3 py-2.5 text-sm transition" [class.bg-white/10]="!isRegistering()" [class.text-white]="!isRegistering()" [class.text-slate-400]="isRegistering()">Login</button>
-          <button type="button" role="tab" [attr.aria-selected]="isRegistering()" (click)="isRegistering.set(true)"
-            class="rounded-lg px-3 py-2.5 text-sm transition" [class.bg-white/10]="isRegistering()" [class.text-white]="isRegistering()" [class.text-slate-400]="!isRegistering()">Registrazione</button>
+        <div
+          class="mt-7 grid grid-cols-2 rounded-xl border border-white/10 bg-slate-950/60 p-1"
+          role="tablist"
+          aria-label="Tipo di accesso"
+        >
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="!isRegistering()"
+            (click)="isRegistering.set(false)"
+            class="rounded-lg px-3 py-2.5 text-sm transition"
+            [class.bg-white/10]="!isRegistering()"
+            [class.text-white]="!isRegistering()"
+            [class.text-slate-400]="isRegistering()"
+          >
+            Login
+          </button>
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="isRegistering()"
+            (click)="isRegistering.set(true)"
+            class="rounded-lg px-3 py-2.5 text-sm transition"
+            [class.bg-white/10]="isRegistering()"
+            [class.text-white]="isRegistering()"
+            [class.text-slate-400]="!isRegistering()"
+          >
+            Registrazione
+          </button>
         </div>
         <form class="mt-6 space-y-4" (submit)="submit($event)">
           @if (isRegistering()) {
-            <label class="block text-sm text-slate-300">Nome
-              <input type="text" autocomplete="name" required [value]="name()" (input)="name.set(valueFrom($event))"
-                class="mt-2 w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none focus:border-cyan-300/50" placeholder="Il tuo nome" />
+            <label class="block text-sm text-slate-300"
+              >Nome
+              <input
+                type="text"
+                autocomplete="name"
+                required
+                [value]="name()"
+                (input)="name.set(valueFrom($event))"
+                class="mt-2 w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none focus:border-cyan-300/50"
+                placeholder="Il tuo nome"
+              />
             </label>
           }
-          <label class="block text-sm text-slate-300">Email
-            <input type="email" autocomplete="email" required [value]="email()" (input)="email.set(valueFrom($event))"
-              class="mt-2 w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none focus:border-cyan-300/50" placeholder="nome@email.it" />
+          <label class="block text-sm text-slate-300"
+            >Email
+            <input
+              type="email"
+              autocomplete="email"
+              required
+              [value]="email()"
+              (input)="email.set(valueFrom($event))"
+              class="mt-2 w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none focus:border-cyan-300/50"
+              placeholder="nome@email.it"
+            />
           </label>
-          <label class="block text-sm text-slate-300">Password
-            <input type="password" [attr.autocomplete]="isRegistering() ? 'new-password' : 'current-password'" required minlength="6"
-              [value]="password()" (input)="password.set(valueFrom($event))"
-              class="mt-2 w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none focus:border-cyan-300/50" placeholder="Almeno 6 caratteri" />
+          <label class="block text-sm text-slate-300"
+            >Password
+            <input
+              type="password"
+              [attr.autocomplete]="isRegistering() ? 'new-password' : 'current-password'"
+              required
+              minlength="6"
+              [value]="password()"
+              (input)="password.set(valueFrom($event))"
+              class="mt-2 w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-white outline-none focus:border-cyan-300/50"
+              placeholder="Almeno 6 caratteri"
+            />
           </label>
           @if (error()) {
-            <p class="rounded-xl border border-rose-300/20 bg-rose-300/5 px-4 py-3 text-sm text-rose-200" role="alert">{{ error() }}</p>
+            <p
+              class="rounded-xl border border-rose-300/20 bg-rose-300/5 px-4 py-3 text-sm text-rose-200"
+              role="alert"
+            >
+              {{ error() }}
+            </p>
           }
-          <button type="submit" [disabled]="loading()" class="w-full rounded-xl bg-gradient-to-r from-cyan-300 to-violet-300 px-4 py-3 font-semibold text-slate-950 transition hover:brightness-110 disabled:opacity-50">
+          <button
+            type="submit"
+            [disabled]="loading()"
+            class="w-full rounded-xl bg-gradient-to-r from-cyan-300 to-violet-300 px-4 py-3 font-semibold text-slate-950 transition hover:brightness-110 disabled:opacity-50"
+          >
             {{ loading() ? 'Un momento...' : isRegistering() ? 'Crea account' : 'Accedi' }}
           </button>
         </form>
         @if (!isRegistering()) {
-          <button type="button" (click)="useDemo()" class="mt-4 w-full rounded-xl border border-cyan-300/20 bg-cyan-300/5 px-4 py-3 text-sm text-cyan-100 transition hover:bg-cyan-300/10">
-            Usa account Demo: <span class="font-medium">demo@shop.it / 123456</span>
+          <button
+            type="button"
+            (click)="useDemo()"
+            class="mt-4 w-full rounded-xl border border-cyan-300/20 bg-cyan-300/5 px-4 py-3 text-sm text-cyan-100 transition hover:bg-cyan-300/10"
+          >
+            Registrati o usa account Demo: <span class="font-medium">demo@shop.it / 123456</span>
           </button>
         }
       </section>
@@ -84,7 +152,7 @@ export class LoginPage {
       : this.auth.login(this.email(), this.password());
     request.subscribe({
       next: () => this.continueAfterLogin(),
-      error: err => {
+      error: (err) => {
         this.error.set(this.auth.getErrorMessage(err));
         this.loading.set(false);
       },
@@ -96,7 +164,7 @@ export class LoginPage {
     this.loading.set(true);
     this.auth.login(this.email(), this.password()).subscribe({
       next: () => this.continueAfterLogin(),
-      error: err => {
+      error: (err) => {
         this.error.set(this.auth.getErrorMessage(err, 'Accesso demo non riuscito.'));
         this.loading.set(false);
       },
@@ -107,16 +175,19 @@ export class LoginPage {
     const params = this.route.snapshot.queryParamMap;
     const productId = Number(params.get('productId'));
     const requestedUrl = params.get('returnUrl') ?? '/';
-    const returnUrl = requestedUrl.startsWith('/') && !requestedUrl.startsWith('//') ? requestedUrl : '/';
+    const returnUrl =
+      requestedUrl.startsWith('/') && !requestedUrl.startsWith('//') ? requestedUrl : '/';
     if (Number.isInteger(productId) && productId > 0) {
       this.products.getProduct(productId).subscribe({
-        next: product => {
+        next: (product) => {
           this.cart.add(product);
           void this.router.navigateByUrl(returnUrl);
           this.loading.set(false);
         },
         error: () => {
-          this.error.set('Accesso riuscito, ma non è stato possibile recuperare il prodotto da aggiungere.');
+          this.error.set(
+            'Accesso riuscito, ma non è stato possibile recuperare il prodotto da aggiungere.',
+          );
           this.loading.set(false);
           void this.router.navigateByUrl(returnUrl);
         },
