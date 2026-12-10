@@ -18,6 +18,7 @@ describe('PreferencesComponent', () => {
     const panel = element.querySelector<HTMLElement>('#mobile-settings-panel')!;
     const toggle = element.querySelector<HTMLButtonElement>('button[aria-expanded]')!;
 
+    expect(element.firstElementChild?.classList.contains('z-50')).toBe(true);
     expect(panel.classList.contains('hidden')).toBe(true);
     expect(element.querySelectorAll('#mobile-settings-panel button')).toHaveLength(4);
 

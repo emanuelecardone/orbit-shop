@@ -5,10 +5,12 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AppPreferencesService } from './app-preferences.service';
+import { ToastService } from './toast.service';
 
 describe('AppPreferencesService', () => {
   let preferences: AppPreferencesService;
   let http: HttpTestingController;
+  let toast: ToastService;
   let originalLanguage: PropertyDescriptor | undefined;
 
   beforeEach(() => {
@@ -20,13 +22,14 @@ describe('AppPreferencesService', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideTranslateService({
-          loader: provideTranslateHttpLoader({ prefix: '/i18n/', suffix: '.json' }),
+          loader: provideTranslateHttpLoader({ prefix: '/i18n/', suffix: '.json', failOnError: true }),
           fallbackLang: 'en',
         }),
       ],
     });
     preferences = TestBed.inject(AppPreferencesService);
     http = TestBed.inject(HttpTestingController);
+    toast = TestBed.inject(ToastService);
   });
 
   afterEach(() => {
@@ -67,5 +70,32 @@ describe('AppPreferencesService', () => {
     expect(preferences.locale()).toBe('it-IT');
     expect(localStorage.getItem('orbit-shop-theme')).toBe('light');
     expect(localStorage.getItem('orbit-shop-language')).toBe('it');
+  });
+
+  it('keeps the most recently selected language when an older load finishes later', async () => {
+    const initialized = preferences.initialize();
+    http.match('/i18n/en.json').forEach(request => request.flush({}));
+    await initialized;
+
+    preferences.setLanguage('it');
+    const italianLoad = http.expectOne('/i18n/it.json');
+    preferences.setLanguage('en');
+    italianLoad.flush({});
+
+    expect(preferences.language()).toBe('en');
+    expect(document.documentElement.lang).toBe('en');
+    expect(localStorage.getItem('orbit-shop-language')).toBe('en');
+  });
+
+  it('keeps the current language and reports a translation load failure', async () => {
+    const initialized = preferences.initialize();
+    http.match('/i18n/en.json').forEach(request => request.flush({}));
+    await initialized;
+
+    preferences.setLanguage('it');
+    http.expectOne('/i18n/it.json').flush('unavailable', { status: 500, statusText: 'Server Error' });
+
+    expect(preferences.language()).toBe('en');
+    expect(toast.messages()[0]?.message).toBe('PREFERENCES.LANGUAGE_CHANGE_FAILED');
   });
 });

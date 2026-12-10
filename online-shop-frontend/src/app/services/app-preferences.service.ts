@@ -4,6 +4,7 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
+import { ToastService } from './toast.service';
 
 export type AppLanguage = 'en' | 'it';
 export type AppTheme = 'dark' | 'light';
@@ -19,6 +20,9 @@ export class AppPreferencesService {
   private readonly meta = inject(Meta);
   private readonly title = inject(Title);
   private readonly translate = inject(TranslateService);
+  private readonly toast = inject(ToastService);
+  private languageRequestId = 0;
+  private requestedLanguage: AppLanguage | null = null;
   readonly language = signal<AppLanguage>('en');
   readonly theme = signal<AppTheme>('dark');
   readonly locale = computed(() => this.language() === 'it' ? 'it-IT' : 'en-US');
@@ -33,11 +37,22 @@ export class AppPreferencesService {
   }
 
   setLanguage(language: AppLanguage): void {
-    if (language === this.language()) return;
-    this.translate.use(language).subscribe(() => {
-      this.language.set(language);
-      this.document.defaultView?.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
-      this.applyLanguage(language);
+    if (language === this.requestedLanguage || (language === this.language() && !this.requestedLanguage)) return;
+    const requestId = ++this.languageRequestId;
+    this.requestedLanguage = language;
+    this.translate.use(language).subscribe({
+      next: () => {
+        if (requestId !== this.languageRequestId) return;
+        this.requestedLanguage = null;
+        this.language.set(language);
+        this.document.defaultView?.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+        this.applyLanguage(language);
+      },
+      error: () => {
+        if (requestId !== this.languageRequestId) return;
+        this.requestedLanguage = null;
+        this.toast.show('PREFERENCES.LANGUAGE_CHANGE_FAILED', 'error');
+      },
     });
   }
 

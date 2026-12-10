@@ -12,7 +12,8 @@
     "ENGLISH": "Inglese",
     "ITALIAN": "Italiano",
     "OPEN_SETTINGS": "Apri le impostazioni di aspetto e lingua",
-    "CLOSE_SETTINGS": "Chiudi le impostazioni di aspetto e lingua"
+    "CLOSE_SETTINGS": "Chiudi le impostazioni di aspetto e lingua",
+    "LANGUAGE_CHANGE_FAILED": "Impossibile cambiare la lingua. Riprova."
   },
   "NAV": {
     "LABEL": "Navigazione principale",

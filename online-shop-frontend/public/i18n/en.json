@@ -12,7 +12,8 @@
     "ENGLISH": "English",
     "ITALIAN": "Italian",
     "OPEN_SETTINGS": "Open appearance and language settings",
-    "CLOSE_SETTINGS": "Close appearance and language settings"
+    "CLOSE_SETTINGS": "Close appearance and language settings",
+    "LANGUAGE_CHANGE_FAILED": "Unable to change the language. Please try again."
   },
   "NAV": {
     "LABEL": "Main navigation",

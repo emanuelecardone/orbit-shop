@@ -6,7 +6,7 @@ import { AppPreferencesService } from '../../services/app-preferences.service';
   selector: 'app-preferences',
   imports: [TranslatePipe],
   template: `
-    <div class="fixed bottom-6 left-6 z-40">
+    <div class="fixed bottom-6 left-6 z-50">
       <div id="mobile-settings-panel" [class.hidden]="!mobileSettingsOpen()"
         class="absolute bottom-14 left-0 flex flex-col items-center gap-2 rounded-3xl border border-white/10 bg-slate-900/90 p-1.5 shadow-xl shadow-slate-950/20 backdrop-blur-xl sm:static sm:flex sm:flex-row sm:rounded-full">
         <div class="flex rounded-full bg-slate-950/60 p-1" role="group" [attr.aria-label]="'PREFERENCES.THEME' | translate">
