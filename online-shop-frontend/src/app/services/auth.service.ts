@@ -1,6 +1,6 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { Observable, tap } from 'rxjs';
+import { catchError, Observable, tap, throwError } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { User } from '../models/product.model';
 import { ToastService } from './toast.service';
@@ -15,15 +15,26 @@ export class AuthService {
   readonly isLoggedIn = computed(() => this.currentUser() !== null);
 
   login(email: string, password: string): Observable<User> {
-    return this.http.post<User>(`${environment.apiUrl}/auth/login`, { email, password }).pipe(
+    const request = this.http.post<User>(`${environment.apiUrl}/auth/login`, { email, password }).pipe(
       tap(user => this.setUser(user)),
     );
+    return this.handleAuthErrors(request);
   }
 
   register(name: string, email: string, password: string): Observable<User> {
-    return this.http.post<User>(`${environment.apiUrl}/auth/register`, { name, email, password }).pipe(
+    const request = this.http.post<User>(`${environment.apiUrl}/auth/register`, { name, email, password }).pipe(
       tap(user => this.setUser(user)),
     );
+    return this.handleAuthErrors(request);
+  }
+
+  getErrorMessage(error: unknown, fallback = 'Accesso non riuscito.'): string {
+    if (error instanceof HttpErrorResponse) {
+      if (error.status === 0) return 'Verifica che il backend sia attivo';
+      const message: unknown = error.error?.message;
+      if (typeof message === 'string' && message.trim()) return message;
+    }
+    return fallback;
   }
 
   logout(): void {
@@ -36,6 +47,13 @@ export class AuthService {
     this.currentUser.set(user);
     localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
     this.toast.show(`Benvenuto${user.name ? `, ${user.name}` : ''}!`, 'success');
+  }
+
+  private handleAuthErrors<T>(request: Observable<T>): Observable<T> {
+    return request.pipe(catchError((error: unknown) => {
+      this.toast.show(this.getErrorMessage(error), 'error');
+      return throwError(() => error);
+    }));
   }
 
   private readStoredUser(): User | null {

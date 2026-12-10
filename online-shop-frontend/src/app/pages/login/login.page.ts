@@ -84,8 +84,8 @@ export class LoginPage {
       : this.auth.login(this.email(), this.password());
     request.subscribe({
       next: () => this.continueAfterLogin(),
-      error: () => {
-        this.error.set('Accesso non riuscito. Controlla i dati e verifica che il backend sia attivo.');
+      error: err => {
+        this.error.set(this.auth.getErrorMessage(err));
         this.loading.set(false);
       },
     });
@@ -96,8 +96,8 @@ export class LoginPage {
     this.loading.set(true);
     this.auth.login(this.email(), this.password()).subscribe({
       next: () => this.continueAfterLogin(),
-      error: () => {
-        this.error.set('Accesso demo non riuscito. Verifica le credenziali e che il backend sia attivo.');
+      error: err => {
+        this.error.set(this.auth.getErrorMessage(err, 'Accesso demo non riuscito.'));
         this.loading.set(false);
       },
     });
