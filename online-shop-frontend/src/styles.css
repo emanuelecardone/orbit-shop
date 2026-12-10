@@ -61,6 +61,13 @@ html {
   color: #0f172a;
 }
 
+[data-theme='light'] .preferences-settings-button {
+  background-image: linear-gradient(110deg, #cffafe 0%, #e0e7ff 55%, #fae8ff 100%);
+  border-color: rgba(8, 145, 178, 0.4);
+  color: #0f172a;
+  box-shadow: 0 10px 24px rgba(8, 145, 178, 0.18);
+}
+
 body {
   min-height: 100vh;
   margin: 0;

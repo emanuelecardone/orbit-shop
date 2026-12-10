@@ -35,7 +35,7 @@ import { AppPreferencesService } from '../../services/app-preferences.service';
         </div>
       </div>
       <button type="button" (click)="mobileSettingsOpen.update(open => !open)"
-        class="grid size-11 cursor-pointer place-items-center rounded-full border border-white/10 bg-slate-900/90 text-lg text-slate-200 shadow-xl shadow-slate-950/20 backdrop-blur transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200 sm:hidden"
+        class="preferences-settings-button grid size-11 cursor-pointer place-items-center rounded-full border border-cyan-200/40 bg-gradient-to-br from-slate-950 via-cyan-950 to-violet-950 text-cyan-50 shadow-lg shadow-cyan-950/40 backdrop-blur transition hover:-translate-y-0.5 hover:shadow-cyan-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200 sm:hidden"
         [attr.aria-label]="(mobileSettingsOpen() ? 'PREFERENCES.CLOSE_SETTINGS' : 'PREFERENCES.OPEN_SETTINGS') | translate"
         [attr.aria-expanded]="mobileSettingsOpen()" [attr.aria-controls]="mobileSettingsOpen() ? 'mobile-settings-panel' : null">
         <svg aria-hidden="true" class="block size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"

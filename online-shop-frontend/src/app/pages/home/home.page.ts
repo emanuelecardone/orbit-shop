@@ -1,6 +1,7 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ProductCardComponent } from '../../components/product-card/product-card.component';
+import { HomeScrollPositionService } from '../../services/home-scroll-position.service';
 import { ProductService } from '../../services/product.service';
 
 @Component({
@@ -29,7 +30,7 @@ import { ProductService } from '../../services/product.service';
       </div>
     </section>
 
-    <section id="catalogo" class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+    <section id="catalogo" class="mx-auto max-w-7xl scroll-mt-20 px-5 py-16 sm:px-8 sm:py-20">
       <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <p class="text-xs font-medium uppercase tracking-[.24em] text-cyan-200">{{ 'HOME.SELECTION' | translate }}</p>
@@ -75,6 +76,7 @@ import { ProductService } from '../../services/product.service';
 })
 export class HomePage {
   readonly productsService = inject(ProductService);
+  private readonly scrollPosition = inject(HomeScrollPositionService);
   readonly search = signal('');
   readonly selectedCategory = signal('');
   readonly availableCategories = computed(() => {
@@ -91,6 +93,9 @@ export class HomePage {
 
   constructor() {
     this.productsService.loadProducts();
+    effect(() => {
+      if (!this.productsService.loading()) this.scrollPosition.restoreAfterCatalogLoaded();
+    });
   }
 
   updateSearch(event: Event): void {
