@@ -10,7 +10,9 @@
     "DARK": "Switch to dark mode",
     "LANGUAGE": "Choose a language",
     "ENGLISH": "English",
-    "ITALIAN": "Italian"
+    "ITALIAN": "Italian",
+    "OPEN_SETTINGS": "Open appearance and language settings",
+    "CLOSE_SETTINGS": "Close appearance and language settings"
   },
   "NAV": {
     "LABEL": "Main navigation",

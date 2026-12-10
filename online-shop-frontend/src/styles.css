@@ -56,6 +56,11 @@ html {
   color: #020617;
 }
 
+[data-theme='light'] .ai-assistant-launcher {
+  background-image: linear-gradient(110deg, #cffafe 0%, #e0e7ff 55%, #fae8ff 100%);
+  color: #0f172a;
+}
+
 body {
   min-height: 100vh;
   margin: 0;

@@ -10,7 +10,9 @@
     "DARK": "Passa alla modalità scura",
     "LANGUAGE": "Scegli la lingua",
     "ENGLISH": "Inglese",
-    "ITALIAN": "Italiano"
+    "ITALIAN": "Italiano",
+    "OPEN_SETTINGS": "Apri le impostazioni di aspetto e lingua",
+    "CLOSE_SETTINGS": "Chiudi le impostazioni di aspetto e lingua"
   },
   "NAV": {
     "LABEL": "Navigazione principale",
