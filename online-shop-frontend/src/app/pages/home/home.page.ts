@@ -16,7 +16,7 @@ import { ProductService } from '../../services/product.service';
           <span class="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/5 px-3 py-1.5 text-xs tracking-wide text-cyan-100"><span class="size-1.5 rounded-full bg-cyan-300"></span> {{ 'HOME.EYEBROW' | translate }}</span>
           <h1 class="mt-6 max-w-3xl text-5xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl">{{ 'HOME.TITLE_START' | translate }} <span class="bg-gradient-to-r from-cyan-200 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent">{{ 'HOME.TITLE_END' | translate }}</span></h1>
           <p class="mt-6 max-w-xl text-base leading-7 text-slate-400 sm:text-lg">{{ 'HOME.INTRO' | translate }}</p>
-          <a href="#catalogo" class="mt-8 inline-flex items-center gap-2 rounded-full bg-cyan-300 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-200">{{ 'HOME.EXPLORE' | translate }} <span aria-hidden="true">↓</span></a>
+          <a href="#catalogo" (click)="scrollToCatalog($event)" class="mt-8 inline-flex items-center gap-2 rounded-full bg-cyan-300 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-200">{{ 'HOME.EXPLORE' | translate }} <span aria-hidden="true">↓</span></a>
         </div>
         <div class="relative mx-auto grid aspect-square w-full max-w-[25rem] place-items-center" aria-hidden="true">
           <div class="absolute inset-3 rounded-full border border-cyan-200/10"></div>
@@ -106,5 +106,10 @@ export class HomePage {
 
   updateCategory(event: Event): void {
     this.selectedCategory.set((event.target as HTMLSelectElement).value);
+  }
+
+  scrollToCatalog(event: Event): void {
+    event.preventDefault();
+    document.getElementById('catalogo')?.scrollIntoView({ block: 'start' });
   }
 }

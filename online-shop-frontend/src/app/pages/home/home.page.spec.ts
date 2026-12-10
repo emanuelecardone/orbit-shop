@@ -59,4 +59,19 @@ describe('HomePage', () => {
 
     expect(categoryFilter.value).toBe('Audio');
   });
+
+  it('scrolls to the catalog section with its header offset', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const catalog = element.querySelector<HTMLElement>('#catalogo')!;
+    const explore = element.querySelector<HTMLAnchorElement>('a[href="#catalogo"]')!;
+    const scrollIntoView = vi.fn();
+    catalog.scrollIntoView = scrollIntoView;
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+
+    explore.dispatchEvent(click);
+
+    expect(click.defaultPrevented).toBe(true);
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'start' });
+    expect(catalog.classList.contains('scroll-mt-20')).toBe(true);
+  });
 });
