@@ -80,7 +80,8 @@ interface ChatResponse {
         class="ml-auto flex h-14 items-center gap-3 rounded-full border border-cyan-200/40 bg-gradient-to-r from-slate-950 via-cyan-950 to-violet-950 px-4 text-cyan-50 shadow-lg shadow-cyan-950/40 backdrop-blur transition hover:-translate-y-1 hover:shadow-cyan-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200"
         [attr.aria-label]="(isOpen() ? 'ASSISTANT.CLOSE_BUTTON' : 'ASSISTANT.OPEN_BUTTON') | translate" [attr.aria-expanded]="isOpen()" [attr.aria-controls]="isOpen() ? 'orbit-assistant-chat' : null">
         <span class="text-xl text-cyan-100" aria-hidden="true">✦</span>
-        <span class="text-sm font-semibold tracking-wide">{{ (isOpen() ? 'ASSISTANT.CLOSE_BUTTON' : 'ASSISTANT.OPEN_BUTTON') | translate }}</span>
+        <span class="hidden text-sm font-semibold tracking-wide sm:inline">{{ (isOpen() ? 'ASSISTANT.CLOSE_BUTTON' : 'ASSISTANT.OPEN_BUTTON') | translate }}</span>
+        <span class="text-sm font-semibold tracking-wide sm:hidden">{{ (isOpen() ? 'ASSISTANT.CLOSE_BUTTON' : 'ASSISTANT.OPEN_SHORT') | translate }}</span>
         @if (!isOpen()) {
           <span class="size-2 rounded-full bg-cyan-300 shadow-[0_0_10px_2px_rgba(103,232,249,.6)] motion-safe:animate-pulse motion-reduce:animate-none" aria-hidden="true"></span>
         }

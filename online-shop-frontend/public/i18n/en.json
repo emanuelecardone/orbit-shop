@@ -187,6 +187,7 @@
     "STATUS": "Online · catalog up to date",
     "CLOSE": "Close chat",
     "OPEN_BUTTON": "AI assistant",
+    "OPEN_SHORT": "AI chat",
     "CLOSE_BUTTON": "Close chat",
     "GREETING": "Hi! I can help you explore the catalog, explain sign-in and the cart, or guide you through test checkout. How can I help?",
     "SUGGESTIONS": [
